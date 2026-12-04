@@ -143,8 +143,10 @@ function OnEvent(self, event)
 		if(not TEX_VIEWPORT_TR) then TEX_VIEWPORT_TR = 0 end;
 		if(not TEX_CHAT) then TEX_CHAT = 0 end;
 		if(not TEX_MINIMAP_ANGLE) then TEX_MINIMAP_ANGLE = 215 end;
+		if(not TEX_MENU_SCALE) then TEX_MENU_SCALE = 100 end;
 		if(TEX_MINIMAP_SHOW == nil) then TEX_MINIMAP_SHOW = true end;
 		BtexMinimap_Update();
+		if BtexApplyMenuScale then BtexApplyMenuScale(); end
 		BTexMain();
 	end
 end
@@ -221,8 +223,8 @@ end
 --------------------------------------------------------------------------------------------------------
 -- main frame menu
 local BtexMenuFrame = CreateFrame("Frame","btexframeconfig",UIParent, BackdropTemplateMixin and "BackdropTemplate");
-BtexMenuFrame:SetWidth(400);
-BtexMenuFrame:SetHeight(480);
+BtexMenuFrame:SetWidth(410);
+BtexMenuFrame:SetHeight(580);
 BtexMenuFrame:SetBackdrop({ bgFile = "interface\\dialogframe\\ui-dialogbox-background.blp", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 8, edgeSize = 12, insets = { left = 2, right = 2, top = 2, bottom = 2 } });
 BtexMenuFrame:SetBackdropColor(0.1,0.1,0.2,1);
 BtexMenuFrame:SetBackdropBorderColor(0.1,0.1,0.1,1);
@@ -249,43 +251,43 @@ BtexMenuFrame.vers:SetText("Version :"..BTEX_VERSION);
 BtexMenuFrame.vers:SetTextColor(1,1,0.5);
 BtexMenuFrame.text2 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text2:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text2:SetPoint("TOPLEFT",10,-60);
+BtexMenuFrame.text2:SetPoint("TOPLEFT",15,-60);
 BtexMenuFrame.text2:SetText(SKINCHOOSE);
 BtexMenuFrame.text3 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text3:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text3:SetPoint("TOPLEFT",10,-90);
+BtexMenuFrame.text3:SetPoint("TOPLEFT",15,-90);
 BtexMenuFrame.text3:SetText(SETHEIGHT);
 BtexMenuFrame.text4 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text4:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text4:SetPoint("TOPLEFT",180,-90);
+BtexMenuFrame.text4:SetPoint("TOPLEFT",185,-90);
 BtexMenuFrame.text4:SetText(HEIGHTDEFAULT);
 BtexMenuFrame.text5 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text5:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text5:SetPoint("TOPLEFT",10,-150);
+BtexMenuFrame.text5:SetPoint("TOPLEFT",15,-150);
 BtexMenuFrame.text5:SetText(SETALPHA);
 BtexMenuFrame.text6 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text6:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text6:SetPoint("TOPLEFT",180,-150);
+BtexMenuFrame.text6:SetPoint("TOPLEFT",185,-150);
 BtexMenuFrame.text6:SetText(ALPHADEFAULT);
 BtexMenuFrame.text7 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text7:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text7:SetPoint("TOPLEFT",10,-120);
+BtexMenuFrame.text7:SetPoint("TOPLEFT",15,-120);
 BtexMenuFrame.text7:SetText(SETWIDTH);
 BtexMenuFrame.text8 = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.text8:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.text8:SetPoint("TOPLEFT",180,-120);
+BtexMenuFrame.text8:SetPoint("TOPLEFT",185,-120);
 BtexMenuFrame.text8:SetText(WIDHTDEFAULT);
 BtexMenuFrame.placementx = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.placementx:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.placementx:SetPoint("TOPLEFT",10,-180);
+BtexMenuFrame.placementx:SetPoint("TOPLEFT",15,-180);
 BtexMenuFrame.placementx:SetText(BTEXTUREPLACEX);
 BtexMenuFrame.placementy = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.placementy:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.placementy:SetPoint("TOPLEFT",180,-180);
+BtexMenuFrame.placementy:SetPoint("TOPLEFT",185,-180);
 BtexMenuFrame.placementy:SetText(BTEXTUREPLACEY);
 BtexMenuFrame.Strata = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMenuFrame.Strata:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-BtexMenuFrame.Strata:SetPoint("TOPLEFT",10,-210);
+BtexMenuFrame.Strata:SetPoint("TOPLEFT",15,-210);
 BtexMenuFrame.Strata:SetText(BTEXSTRATA);
 -- moving
 BtexMenuFrame:SetScript("OnMouseDown",function() BtexMenuFrame:StartMoving() end);
@@ -305,7 +307,7 @@ end
 BtexMenuFrame.edit1 = CreateFrame("EditBox","BtexEdit1",BtexMenuFrame,"InputBoxTemplate");
 BtexMenuFrame.edit1:SetWidth(45);
 BtexMenuFrame.edit1:SetHeight(21);
-BtexMenuFrame.edit1:SetPoint("TOPLEFT",130,-85);
+BtexMenuFrame.edit1:SetPoint("TOPLEFT",135,-85);
 BtexMenuFrame.edit1:SetAutoFocus(nil);
 BtexMenuFrame.edit1:SetMaxLetters(4);
 BtexMenuFrame.edit1:SetTextColor(1.0,0.82,0);
@@ -315,9 +317,9 @@ BtexMenuFrame.edit1:SetText(256);
 local function BtexEdit4(self)
 TEMP_TEX_ALPHA = BtexMenuFrame.edit2:GetNumber();
 	if TEMP_TEX_ALPHA > 101 then 
-	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> TRANSPARENCY: Value MUST be lower or equal to 100.");
+	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> OPACITY: Value MUST be lower or equal to 100.");
 	elseif TEMP_TEX_ALPHA <= 1 then
-	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> TRANSPARENCY: Value MUST be superior to 1.");
+	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> OPACITY: Value MUST be superior to 1.");
 	else
 	TEX_ALPHA = TEMP_TEX_ALPHA/100;
 	end
@@ -325,7 +327,7 @@ end
 BtexMenuFrame.edit2 = CreateFrame("EditBox","BtexEdit4",BtexMenuFrame,"InputBoxTemplate");
 BtexMenuFrame.edit2:SetWidth(45);
 BtexMenuFrame.edit2:SetHeight(21);
-BtexMenuFrame.edit2:SetPoint("TOPLEFT",130,-145);
+BtexMenuFrame.edit2:SetPoint("TOPLEFT",135,-145);
 BtexMenuFrame.edit2:SetAutoFocus(nil);
 BtexMenuFrame.edit2:SetMaxLetters(4);
 BtexMenuFrame.edit2:SetTextColor(1.0,0.82,0);
@@ -343,7 +345,7 @@ end
 BtexMenuFrame.edit3 = CreateFrame("EditBox","BtexEditWidth",BtexMenuFrame,"InputBoxTemplate");
 BtexMenuFrame.edit3:SetWidth(45);
 BtexMenuFrame.edit3:SetHeight(21);
-BtexMenuFrame.edit3:SetPoint("TOPLEFT",130,-115);
+BtexMenuFrame.edit3:SetPoint("TOPLEFT",135,-115);
 BtexMenuFrame.edit3:SetAutoFocus(nil);
 BtexMenuFrame.edit3:SetMaxLetters(4);
 BtexMenuFrame.edit3:SetTextColor(1.0,0.82,0);
@@ -357,7 +359,7 @@ end
 BtexMenuFrame.EditPlacementX = CreateFrame("EditBox","BtexEditPlacementX",BtexMenuFrame,"InputBoxTemplate");
 BtexMenuFrame.EditPlacementX:SetWidth(45);
 BtexMenuFrame.EditPlacementX:SetHeight(21);
-BtexMenuFrame.EditPlacementX:SetPoint("TOPLEFT",130,-175);
+BtexMenuFrame.EditPlacementX:SetPoint("TOPLEFT",135,-175);
 BtexMenuFrame.EditPlacementX:SetAutoFocus(nil);
 BtexMenuFrame.EditPlacementX:SetMaxLetters(4);
 BtexMenuFrame.EditPlacementX:SetTextColor(1.0,0.82,0);
@@ -371,7 +373,7 @@ end
 BtexMenuFrame.EditPlacementY = CreateFrame("EditBox","BtexEditPlacementY",BtexMenuFrame,"InputBoxTemplate");
 BtexMenuFrame.EditPlacementY:SetWidth(45);
 BtexMenuFrame.EditPlacementY:SetHeight(21);
-BtexMenuFrame.EditPlacementY:SetPoint("TOPLEFT",210,-175);
+BtexMenuFrame.EditPlacementY:SetPoint("TOPLEFT",215,-175);
 BtexMenuFrame.EditPlacementY:SetAutoFocus(nil);
 BtexMenuFrame.EditPlacementY:SetMaxLetters(4);
 BtexMenuFrame.EditPlacementY:SetTextColor(1.0,0.82,0);
@@ -382,7 +384,7 @@ BtexMenuFrame.colorPickerButton = CreateFrame("Button",nil,BtexMenuFrame,"UIPane
 BtexMenuFrame.colorPickerButton:SetNormalFontObject(BtexFont);
 BtexMenuFrame.colorPickerButton:SetWidth(100);
 BtexMenuFrame.colorPickerButton:SetHeight(24);
-BtexMenuFrame.colorPickerButton:SetPoint("TOPLEFT",290,-173);
+BtexMenuFrame.colorPickerButton:SetPoint("TOPLEFT",259,-241);
 BtexMenuFrame.colorPickerButton:SetScript("OnClick", function() BtexColor_OnClick(); end);
 BtexMenuFrame.colorPickerButton:SetText(BTEXCOLOR);
 
@@ -391,7 +393,7 @@ BtexMenuFrame.btnClose = CreateFrame("Button",nil,BtexMenuFrame,"UIPanelButtonTe
 BtexMenuFrame.btnClose:SetNormalFontObject(BtexFont);
 BtexMenuFrame.btnClose:SetWidth(75);
 BtexMenuFrame.btnClose:SetHeight(24);
-BtexMenuFrame.btnClose:SetPoint("BOTTOMRIGHT",-15,15);
+BtexMenuFrame.btnClose:SetPoint("BOTTOMRIGHT",-20,15);
 BtexMenuFrame.btnClose:SetScript("OnClick",function() BtexMenuFrame:Hide(); end);
 BtexMenuFrame.btnClose:SetText(BTNCLOSE);
 
@@ -400,7 +402,7 @@ BtexMenuFrame.Apply = CreateFrame("Button",nil,BtexMenuFrame,"UIPanelButtonTempl
 BtexMenuFrame.Apply:SetNormalFontObject(BtexFont);
 BtexMenuFrame.Apply:SetWidth(140);
 BtexMenuFrame.Apply:SetHeight(24);
-BtexMenuFrame.Apply:SetPoint("BOTTOMRIGHT",-100,15);
+BtexMenuFrame.Apply:SetPoint("BOTTOMRIGHT",-105,15);
 BtexMenuFrame.Apply:SetScript("OnClick",function() BtexEdit1();BtexEdit4();BtexEditWidth(); BtexEditPlacementX(); BtexEditPlacementY(); BTexMain(); end);
 BtexMenuFrame.Apply:SetText(APPLYSKIN);
 
@@ -409,7 +411,7 @@ BtexMenuFrame.reset = CreateFrame("Button",nil,BtexMenuFrame,"UIPanelButtonTempl
 BtexMenuFrame.reset:SetNormalFontObject(BtexFont);
 BtexMenuFrame.reset:SetWidth(75);
 BtexMenuFrame.reset:SetHeight(24);
-BtexMenuFrame.reset:SetPoint("BOTTOMRIGHT",-240,15);
+BtexMenuFrame.reset:SetPoint("BOTTOMRIGHT",-245,15);
 BtexMenuFrame.reset:SetScript("OnClick",function() Default(); end);
 BtexMenuFrame.reset:SetText(DEFAULT);
 
@@ -418,7 +420,7 @@ BtexMenuFrame.Viewport = CreateFrame("Button",nil,BtexMenuFrame,"UIPanelButtonTe
 BtexMenuFrame.Viewport:SetNormalFontObject(BtexFont);
 BtexMenuFrame.Viewport:SetWidth(75);
 BtexMenuFrame.Viewport:SetHeight(24);
-BtexMenuFrame.Viewport:SetPoint("BOTTOMRIGHT",-320,15);
+BtexMenuFrame.Viewport:SetPoint("BOTTOMRIGHT",-325,15);
 BtexMenuFrame.Viewport:SetScript("OnClick",function() BtexViewportFrame:Show(); BtexMenuFrame:Hide(); end);
 BtexMenuFrame.Viewport:SetText(BTEXVIEWPORT);
 
@@ -426,16 +428,37 @@ BtexMenuFrame.Viewport:SetText(BTEXVIEWPORT);
 --                                          TEXTURE PREVIEW AND FRAME                                 --
 --------------------------------------------------------------------------------------------------------
 local TexturePreviewFrame = CreateFrame("Frame",nil,BtexMenuFrame);
-TexturePreviewFrame:SetPoint("BOTTOMLEFT", BtexMenuFrame, "BOTTOMLEFT", 20, 45);
+TexturePreviewFrame:SetPoint("BOTTOMLEFT", BtexMenuFrame, "BOTTOMLEFT", 25, 45);
 TexturePreviewFrame:SetWidth(360);
 TexturePreviewFrame:SetHeight(200);
 local texture = TexturePreviewFrame:CreateTexture(nil,"BACKGROUND");
+-- thin gray border just outside the preview
+local function BtexPreviewEdge(point1, point2, x1, y1, x2, y2)
+	local edge = TexturePreviewFrame:CreateTexture(nil,"BORDER");
+	edge:SetColorTexture(0.5,0.5,0.5,1);
+	edge:SetPoint(point1, TexturePreviewFrame, point1, x1, y1);
+	edge:SetPoint(point2, TexturePreviewFrame, point2, x2, y2);
+	return edge;
+end
+BtexPreviewEdge("TOPLEFT","TOPRIGHT",-1,1,1,1):SetHeight(1);
+BtexPreviewEdge("BOTTOMLEFT","BOTTOMRIGHT",-1,-1,1,-1):SetHeight(1);
+BtexPreviewEdge("TOPLEFT","BOTTOMLEFT",-1,1,-1,-1):SetWidth(1);
+BtexPreviewEdge("TOPRIGHT","BOTTOMRIGHT",1,1,1,-1):SetWidth(1);
 function TexturePreview()
 	texture:SetTexture("Interface\\AddOns\\BTEX\\Skins\\"..TEX_CHOICE.."-1");
 	texture:SetAllPoints(TexturePreviewFrame);
 	TexturePreviewFrame.texture = texture;
 	TexturePreviewFrame:Show();
 end
+-- show the preview of the current skin whenever the menu opens
+BtexMenuFrame:HookScript("OnShow", function()
+	local c = TEX_CHOICE;
+	if c and c ~= "NONE" then
+		TexturePreview();
+	else
+		TexturePreviewFrame:Hide();
+	end
+end);
 
 --------------------------------------------------------------------------------------------------------
 --                                          Viewport                                                  --
@@ -717,9 +740,9 @@ BtexCustomFrame.edit4:SetText(512);
 local function BtexEdit5(self)
 TEMP_TEX_ALPHA = BtexCustomFrame.edit3:GetNumber();
 	if TEMP_TEX_ALPHA > 101 then 
-	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> TRANSPARENCY: Value MUST be lower or equal to 100.");
+	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> OPACITY: Value MUST be lower or equal to 100.");
 	elseif TEMP_TEX_ALPHA <= 1 then
-	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> TRANSPARENCY: Value MUST be superior to 1.");
+	DEFAULT_CHAT_FRAME:AddMessage("BTEX >> OPACITY: Value MUST be superior to 1.");
 	else
 	TEX_ALPHA = TEMP_TEX_ALPHA/100;
 	end
@@ -809,7 +832,7 @@ BtexCustomFrame.Apply:SetText(APPLYSKIN);
 --                                             DROPDOWN MENU SKIN CHOOSE                              --
 --------------------------------------------------------------------------------------------------------
 local BtexDropDownMenu = CreateFrame("Frame", "BtexDropDownMenu", BtexMenuFrame, "UIDropDownMenuTemplate"); 
-BtexDropDownMenu:SetPoint("TOPLEFT",106,-55);
+BtexDropDownMenu:SetPoint("TOPLEFT",111,-55);
 UIDropDownMenu_SetWidth(BtexDropDownMenu, 155);
 -- initialise fonction
 function BtexDropDownMenu_Initialise()
@@ -935,8 +958,8 @@ function BtexDropDownMenu_Initialise()
 	info.checked = nil;
 	info.icon = nil;
 	UIDropDownMenu_AddButton(info, level);
-		--menu item15
-	info.text = "ElvUIa";
+			--menu item15
+	info.text = "Demonic 2";
 	info.value = 15;
 	info.func = BtexDropDownMenuItem_OnClick;
 	info.owner = BtexDropDownMenu;
@@ -944,8 +967,16 @@ function BtexDropDownMenu_Initialise()
 	info.icon = nil;
 	UIDropDownMenu_AddButton(info, level);
 		--menu item16
-	info.text = "ElvUIb";
+	info.text = "ElvUIa";
 	info.value = 16;
+	info.func = BtexDropDownMenuItem_OnClick;
+	info.owner = BtexDropDownMenu;
+	info.checked = nil;
+	info.icon = nil;
+	UIDropDownMenu_AddButton(info, level);
+		--menu item17
+	info.text = "ElvUIb";
+	info.value = 17;
 	info.func = BtexDropDownMenuItem_OnClick;
 	info.owner = BtexDropDownMenu;
 	info.checked = nil;
@@ -1002,67 +1033,77 @@ function BtexDropDownMenuItem_OnClick(self)
   TexturePreviewFrame:Hide();
   elseif (self.value == 14) then
   TEX_CHOICE = "D"
-  TexturePreviewFrame:Hide();
+  TexturePreview();
   elseif (self.value == 15) then
-  TEX_CHOICE = "ElvUIa"
-  TexturePreviewFrame:Hide();
+  TEX_CHOICE = "D2"
+  TexturePreview();
   elseif (self.value == 16) then
+  TEX_CHOICE = "ElvUIa"
+  TexturePreview();
+  elseif (self.value == 17) then
   TEX_CHOICE = "ElvUIb"
-  TexturePreviewFrame:Hide();
+  TexturePreview();
   end
 end
 
---------------------------------------------------------------------------------------------------------
---                                          DropDown FRAME STRATA MENU                                --
---------------------------------------------------------------------------------------------------------
-local BtexSTRATADropDownMenu = CreateFrame("Frame", "BtexSTRATADropDownMenu", BtexMenuFrame, "UIDropDownMenuTemplate"); 
-BtexSTRATADropDownMenu:SetPoint("TOPLEFT",106,-200);
-UIDropDownMenu_SetWidth(BtexSTRATADropDownMenu, 145);
--- initialise fonction
-function BtexSTRATADropDownMenu_Initialise()
-	level = 1 ;
-	info = UIDropDownMenu_CreateInfo();
-	--menu item0
-	info.text = "BACKGROUND(recommanded)"; 
-	info.value = 0; 
-	info.func = BtexSTRATADropDownMenu_OnClick; 
-	info.owner = BtexSTRATADropDownMenu; 
-	info.checked = nil; 
-	info.icon = nil; 
-	UIDropDownMenu_AddButton(info, level);
-	--menu item1
-	info.text = "LOW"; 
-	info.value = 1; 
-	info.func = BtexSTRATADropDownMenu_OnClick; 
-	info.owner = BtexSTRATADropDownMenu; 
-	info.checked = nil; 
-	info.icon = nil; 
-	UIDropDownMenu_AddButton(info, level);
-	--menu item2
-	info.text = "MEDIUM"; 
-	info.value = 2; 
-	info.func = BtexSTRATADropDownMenu_OnClick; 
-	info.owner = BtexSTRATADropDownMenu; 
-	info.checked = nil; 
-	info.icon = nil; 
-	UIDropDownMenu_AddButton(info, level);
+-- show the current skin's name in the dropdown (and its picture) when the menu opens
+local BtexSkinEntries = {
+	DS1 = {0,"Dark Shadow 1"}, DS2 = {1,"Dark Shadow 2"}, DS3 = {2,"Dark Shadow 3"},
+	ID = {3,"IceDragon"}, IDrP = {4,"IceDragon remake with pet Bar"}, IDr = {5,"IceDragon remake no pet Bar"},
+	WC = {6,"Warcraft Classic"}, RF = {7,"RedFury"}, FB = {8,"Fade Black"}, B = {9,"Simple Black"},
+	Wall = {10,"Wall"}, WD = {11,"White Dragon"}, NONE = {13,"No Texture"}, D = {14,"Demonic"}, D2 = {15,"Demonic 2"}, ElvUIa = {16,"ElvUIa"}, ElvUIb = {17,"ElvUIb"},
+};
+local function BtexDropDown_Refresh()
+	local entry = BtexSkinEntries[TEX_CHOICE];
+	-- anything not in the list is a custom skin
+	UIDropDownMenu_SetSelectedValue(BtexDropDownMenu, entry and entry[1] or 12);
+	UIDropDownMenu_SetText(BtexDropDownMenu, entry and entry[2] or TEX_CHOICE or "");
 end
--- Initialise
-UIDropDownMenu_Initialize(BtexSTRATADropDownMenu, BtexSTRATADropDownMenu_Initialise);
--- Choice
-function BtexSTRATADropDownMenu_OnClick(self)
-  UIDropDownMenu_SetSelectedValue(self.owner, self.value);
-  if (self.value == 0) then
-  TEX_STRATA = "BACKGROUND";
-  TEX_CHAT = 0;
-  elseif (self.value == 1) then
-  TEX_STRATA = "LOW";
-  TEX_CHAT = 1;
-  elseif (self.value == 2) then
-  TEX_STRATA = "MEDIUM";
-  TEX_CHAT = 1;
-  end
+BtexMenuFrame:HookScript("OnShow", BtexDropDown_Refresh);
+-- the Default button also updates the dropdown and preview
+BtexMenuFrame.reset:HookScript("OnClick", function()
+	BtexDropDown_Refresh();
+	TexturePreview();
+end);
+
+--------------------------------------------------------------------------------------------------------
+--                                          LAYER BUTTONS (Background / Low / Medium)                 --
+--------------------------------------------------------------------------------------------------------
+local BtexLayerChoices = {
+	{ strata = "BACKGROUND", chat = 0, label = BTEXLAYERBG  or "Background" },
+	{ strata = "LOW",        chat = 1, label = BTEXLAYERLOW or "Low" },
+	{ strata = "MEDIUM",     chat = 1, label = BTEXLAYERMED or "Medium" },
+};
+local BtexLayerButtons = {};
+local function BtexLayer_Refresh()
+	for i, choice in ipairs(BtexLayerChoices) do
+		local btn = BtexLayerButtons[i];
+		local fs = btn:GetFontString();
+		if TEX_STRATA == choice.strata then
+			btn:LockHighlight();
+			if fs then fs:SetTextColor(1, 0.82, 0); end
+		else
+			btn:UnlockHighlight();
+			if fs then fs:SetTextColor(1, 1, 1); end
+		end
+	end
 end
+for i, choice in ipairs(BtexLayerChoices) do
+	local btn = CreateFrame("Button", nil, BtexMenuFrame, "UIPanelButtonTemplate");
+	btn:SetNormalFontObject(BtexFont);
+	btn:SetWidth(80);
+	btn:SetHeight(24);
+	btn:SetPoint("TOPLEFT", 111 + (i - 1) * 84, -205);
+	btn:SetText(choice.label);
+	btn:SetScript("OnClick", function()
+		TEX_STRATA = choice.strata;
+		TEX_CHAT = choice.chat;
+		BTexMain();
+		BtexLayer_Refresh();
+	end);
+	BtexLayerButtons[i] = btn;
+end
+BtexMenuFrame:HookScript("OnShow", BtexLayer_Refresh);
 
 --------------------------------------------------------------------------------------------------------
 --                                          DropDown FRAME STRATA CUSTOM                              --
@@ -1162,25 +1203,22 @@ end
 --------------------------------------------------------------------------------------------------------
 -- frame
 PanelGridConfigFrame = CreateFrame("Frame","PanelGridConfigFrame",BtexMenuFrame, BackdropTemplateMixin and "BackdropTemplate" );
-PanelGridConfigFrame:SetWidth(90);
-PanelGridConfigFrame:SetHeight(60);
-PanelGridConfigFrame:SetBackdrop({ edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 8, edgeSize = 12, insets = { left = 2, right = 2, top = 2, bottom = 2} });
-PanelGridConfigFrame:SetBackdropColor(0.1,0.1,0.2,1);
-PanelGridConfigFrame:SetBackdropBorderColor(0.1,0.1,0.1,1);
+PanelGridConfigFrame:SetWidth(130);
+PanelGridConfigFrame:SetHeight(62);
 PanelGridConfigFrame:SetToplevel(1);
-PanelGridConfigFrame:SetPoint("TOPRIGHT",-10,-55);
+PanelGridConfigFrame:SetPoint("TOPLEFT",15,-237);
 PanelGridConfigFrame:Show();
 -- editbox button size
 PanelGridConfigFrame.Size = CreateFrame("EditBox","BtexEditBtexMenuFrameGridSize",PanelGridConfigFrame,"InputBoxTemplate");
-PanelGridConfigFrame.Size:SetWidth(20);
+PanelGridConfigFrame.Size:SetWidth(28);
 PanelGridConfigFrame.Size:SetHeight(20);
-PanelGridConfigFrame.Size:SetPoint("TOPLEFT",55,-30);
+PanelGridConfigFrame.Size:SetPoint("TOPLEFT",52,-33);
 PanelGridConfigFrame.Size:SetAutoFocus(nil);
 PanelGridConfigFrame.Size:SetTextColor(1.0,0.82,0);
 PanelGridConfigFrame.Size:SetText(50);
 PanelGridConfigFrame.btnCheckGridText = PanelGridConfigFrame:CreateFontString(nil,"ARTWORK");
 PanelGridConfigFrame.btnCheckGridText:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 8, "");
-PanelGridConfigFrame.btnCheckGridText:SetPoint("TOPLEFT",10,-35);
+PanelGridConfigFrame.btnCheckGridText:SetPoint("TOPLEFT",0,-38);
 PanelGridConfigFrame.btnCheckGridText:SetText(BTEXBOXSTEP);
 
 --Check button grid
@@ -1197,7 +1235,7 @@ end
 PanelGridConfigFrame.btnCheckGrid = CreateFrame("CheckButton", nil, PanelGridConfigFrame);
 PanelGridConfigFrame.btnCheckGrid:SetWidth(26);
 PanelGridConfigFrame.btnCheckGrid:SetHeight(26);
-PanelGridConfigFrame.btnCheckGrid:SetPoint("TOPLEFT",5,-5);
+PanelGridConfigFrame.btnCheckGrid:SetPoint("TOPLEFT",0,-5);
 PanelGridConfigFrame.btnCheckGrid:SetNormalTexture("Interface\\Buttons\\UI-CheckBox-Up");
 PanelGridConfigFrame.btnCheckGrid:SetPushedTexture("Interface\\Buttons\\UI-CheckBox-Down");
 PanelGridConfigFrame.btnCheckGrid:SetHighlightTexture("Interface\\Buttons\\UI-CheckBox-Highlight");
@@ -1206,8 +1244,11 @@ PanelGridConfigFrame.btnCheckGrid:SetCheckedTexture("Interface\\Buttons\\UI-Chec
 PanelGridConfigFrame.btnCheckGrid:SetScript("OnClick", CheckButton_OnClick);
 PanelGridConfigFrame.btnCheckGridText = PanelGridConfigFrame:CreateFontString(nil,"ARTWORK");
 PanelGridConfigFrame.btnCheckGridText:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
-PanelGridConfigFrame.btnCheckGridText:SetPoint("TOPLEFT",30,-10);
-PanelGridConfigFrame.btnCheckGridText:SetText(BtexSHOWGRID);
+PanelGridConfigFrame.btnCheckGridText:SetPoint("TOPLEFT",0,-12);
+PanelGridConfigFrame.btnCheckGridText:SetText(BTEXSHOWGRID or "Show Grid");
+-- label first, tick box to the right of it
+PanelGridConfigFrame.btnCheckGrid:ClearAllPoints();
+PanelGridConfigFrame.btnCheckGrid:SetPoint("LEFT",PanelGridConfigFrame.btnCheckGridText,"RIGHT",4,0);
 
 function BtexDisplayGrid()
 	local BtexGridBoxSize = PanelGridConfigFrame.Size:GetNumber();
@@ -1320,7 +1361,7 @@ BtexMinimap_Update();
 -- Show/hide the minimap button (checkbox in the main menu + /btex minimap)
 local BtexMinimapCheck = CreateFrame("CheckButton",nil,BtexMenuFrame);
 BtexMinimapCheck:SetSize(26,26);
-BtexMinimapCheck:SetPoint("TOPLEFT",8,-235);
+BtexMinimapCheck:SetPoint("TOPLEFT",107,-242); -- visible box lines up with the Background button (x 111)
 BtexMinimapCheck:SetNormalTexture("Interface\\Buttons\\UI-CheckBox-Up");
 BtexMinimapCheck:SetPushedTexture("Interface\\Buttons\\UI-CheckBox-Down");
 BtexMinimapCheck:SetHighlightTexture("Interface\\Buttons\\UI-CheckBox-Highlight");
@@ -1329,7 +1370,7 @@ BtexMinimapCheck:SetDisabledCheckedTexture("Interface\\Buttons\\UI-CheckBox-Chec
 BtexMinimapCheck.text = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
 BtexMinimapCheck.text:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
 BtexMinimapCheck.text:SetPoint("LEFT",BtexMinimapCheck,"RIGHT",2,0);
-BtexMinimapCheck.text:SetText("Minimap button");
+BtexMinimapCheck.text:SetText(BTEXMINIMAP or "Show on Minimap");
 
 local function BtexMinimap_SetShown(show)
 	TEX_MINIMAP_SHOW = show and true or false;
@@ -1347,3 +1388,135 @@ end);
 BtexMenuFrame:HookScript("OnShow",function()
 	BtexMinimapCheck:SetChecked(TEX_MINIMAP_SHOW ~= false);
 end);
+BtexMinimapCheck:SetScript("OnEnter",function(self)
+	GameTooltip:SetOwner(self,"ANCHOR_RIGHT");
+	GameTooltip:SetText(BTEXMINIMAPTIP or "Show or hide the minimap button");
+	GameTooltip:Show();
+end);
+BtexMinimapCheck:SetScript("OnLeave",function() GameTooltip:Hide(); end);
+
+--------------------------------------------------------------------------------------------------------
+--                                          MENU SCALE (50% - 200%)                                   --
+--------------------------------------------------------------------------------------------------------
+-- scales all Btex windows (menu, custom skin, viewport)
+function BtexApplyMenuScale()
+	local scale = (tonumber(TEX_MENU_SCALE) or 100) / 100;
+	-- keep the top centre of an open menu where it is while it is resized
+	local old = BtexMenuFrame:GetScale();
+	local left, top = BtexMenuFrame:GetLeft(), BtexMenuFrame:GetTop();
+	if BtexMenuFrame:IsShown() and left and top then
+		local x = (left + BtexMenuFrame:GetWidth() / 2) * old;
+		local y = top * old;
+		BtexMenuFrame:SetScale(scale);
+		BtexMenuFrame:ClearAllPoints();
+		BtexMenuFrame:SetPoint("TOP", UIParent, "BOTTOMLEFT", x / scale, y / scale);
+	else
+		BtexMenuFrame:SetScale(scale);
+	end
+	BtexCustomFrame:SetScale(scale);
+	BtexViewportFrame:SetScale(scale);
+end
+
+local SCALE_MIN, SCALE_MAX = 50, 200;
+local SLIDER_W = 195;
+BtexMenuFrame.textScale = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
+BtexMenuFrame.textScale:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 10, "");
+BtexMenuFrame.textScale:SetPoint("TOPLEFT",15,-295);
+BtexMenuFrame.textScale:SetText(BTEXMENUSCALE or "Menu Scale :");
+
+BtexMenuFrame.editScale = CreateFrame("EditBox","BtexEditScale",BtexMenuFrame,"InputBoxTemplate");
+BtexMenuFrame.editScale:SetWidth(45);
+BtexMenuFrame.editScale:SetHeight(21);
+BtexMenuFrame.editScale:SetPoint("TOPLEFT",135,-290);
+BtexMenuFrame.editScale:SetAutoFocus(nil);
+BtexMenuFrame.editScale:SetMaxLetters(3);
+BtexMenuFrame.editScale:SetTextColor(1.0,0.82,0);
+BtexMenuFrame.editScale:SetText(100);
+
+local BtexScaleSlider = CreateFrame("Slider",nil,BtexMenuFrame);
+BtexScaleSlider:SetOrientation("HORIZONTAL");
+BtexScaleSlider:SetWidth(SLIDER_W);
+BtexScaleSlider:SetHeight(16);
+BtexScaleSlider:SetPoint("TOPLEFT",195,-293);
+BtexScaleSlider:SetMinMaxValues(SCALE_MIN, SCALE_MAX);
+BtexScaleSlider:SetValueStep(1);
+if BtexScaleSlider.SetObeyStepOnDrag then BtexScaleSlider:SetObeyStepOnDrag(true); end
+local sTrack = BtexScaleSlider:CreateTexture(nil,"BACKGROUND");
+sTrack:SetColorTexture(0.3,0.25,0.2,1);
+sTrack:SetPoint("LEFT"); sTrack:SetPoint("RIGHT"); sTrack:SetHeight(4);
+local sFill = BtexScaleSlider:CreateTexture(nil,"ARTWORK");
+sFill:SetColorTexture(0.82,0.67,0.24,1);
+sFill:SetPoint("LEFT"); sFill:SetHeight(4); sFill:SetWidth(1);
+local sThumb = BtexScaleSlider:CreateTexture(nil,"OVERLAY");
+sThumb:SetColorTexture(1,0.82,0,1);
+sThumb:SetWidth(10); sThumb:SetHeight(16);
+BtexScaleSlider:SetThumbTexture(sThumb);
+
+local sLow = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
+sLow:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 8, "");
+sLow:SetPoint("TOPLEFT",195,-312);
+sLow:SetText(SCALE_MIN.."%");
+sLow:SetTextColor(0.7,0.7,0.7);
+local sHigh = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
+sHigh:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 8, "");
+sHigh:SetPoint("TOPRIGHT",BtexMenuFrame,"TOPLEFT",195 + SLIDER_W,-312);
+sHigh:SetText(SCALE_MAX.."%");
+sHigh:SetTextColor(0.7,0.7,0.7);
+local sHint = BtexMenuFrame:CreateFontString(nil,"ARTWORK");
+sHint:SetFont("Interface\\AddOns\\Btex\\Btex.ttf", 8, "");
+sHint:SetPoint("TOPLEFT",15,-312);
+sHint:SetText(BTEXSCALEHINT or "Drag the slider or type a value (50-200).");
+sHint:SetTextColor(0.7,0.7,0.7);
+
+local sUpdating = false;
+-- show a scale value in the box and slider; "apply" really rescales the windows
+local function BtexScale_Set(value, apply)
+	value = math.floor(tonumber(value) or 100);
+	if value < SCALE_MIN then value = SCALE_MIN; end
+	if value > SCALE_MAX then value = SCALE_MAX; end
+	TEX_MENU_SCALE = value;
+	sUpdating = true;
+	BtexScaleSlider:SetValue(value);
+	sUpdating = false;
+	sFill:SetWidth(math.max(1, SLIDER_W * (value - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)));
+	if not BtexMenuFrame.editScale:HasFocus() then BtexMenuFrame.editScale:SetText(value); end
+	if apply then BtexApplyMenuScale(); end
+end
+-- Live scaling while dragging. The slider moves and grows as the window is rescaled,
+-- so its screen position is remembered when the drag starts and the cursor is measured
+-- against that, which stops the value from jumping around.
+BtexScaleSlider:EnableMouse(false);
+local sDrag = CreateFrame("Frame",nil,BtexScaleSlider);
+sDrag:SetAllPoints(BtexScaleSlider);
+sDrag:EnableMouse(true);
+local dragLeft, dragWidth;
+local function BtexScale_DragStop()
+	sDrag:SetScript("OnUpdate",nil);
+end
+local function BtexScale_DragUpdate()
+	if not IsMouseButtonDown("LeftButton") then BtexScale_DragStop(); return; end
+	local x = GetCursorPosition();
+	local part = math.max(0, math.min(1, (x - dragLeft) / dragWidth));
+	local value = math.floor(SCALE_MIN + part * (SCALE_MAX - SCALE_MIN) + 0.5);
+	if value ~= tonumber(TEX_MENU_SCALE) then BtexScale_Set(value,true); end
+end
+sDrag:SetScript("OnMouseDown",function(self,button)
+	if button ~= "LeftButton" then return; end
+	BtexMenuFrame.editScale:ClearFocus();
+	local eff = BtexScaleSlider:GetEffectiveScale();
+	local thumb = sThumb:GetWidth();
+	dragLeft = (BtexScaleSlider:GetLeft() + thumb / 2) * eff;
+	dragWidth = (BtexScaleSlider:GetWidth() - thumb) * eff;
+	self:SetScript("OnUpdate",BtexScale_DragUpdate);
+	BtexScale_DragUpdate();
+end);
+sDrag:SetScript("OnMouseUp",BtexScale_DragStop);
+sDrag:SetScript("OnHide",BtexScale_DragStop);
+BtexMenuFrame.editScale:SetScript("OnEnterPressed",function(self)
+	BtexScale_Set(self:GetNumber(),true);
+	self:ClearFocus();
+	self:SetText(TEX_MENU_SCALE);
+end);
+BtexMenuFrame.editScale:SetScript("OnEscapePressed",function(self) self:ClearFocus(); self:SetText(TEX_MENU_SCALE); end);
+BtexMenuFrame.editScale:SetScript("OnEditFocusLost",function(self) self:SetText(TEX_MENU_SCALE or 100); end);
+BtexMenuFrame:HookScript("OnShow",function() BtexScale_Set(TEX_MENU_SCALE or 100,false); end);
