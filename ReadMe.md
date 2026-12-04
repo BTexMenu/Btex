@@ -19,9 +19,11 @@ __**Ready to use skins :**__
 
 |                   | Skins with the addon |                               |
 | ----------------- | -------------------- | ----------------------------- |
-| Dark Shadow serie | Simple Black         | Fade Black                    |
-| Warcraft Classic  | Ice Dragon           | Ice Dragon remake (Xaphiroth) |
-| Wall              | White Dragon         | ElvUI                         |
+| Dark Shadow 1     | Dark Shadow 2        | Dark Shadow 3                 |
+| IceDragon         | Ice Dragon Pet       | Warcraft Classic              |
+| RedFury           | Fade Black           | Simple Black                  |
+| Wall              | White Dragon         | Demonic                       |
+| Demonic 2         | ElvUIa               | ElvUIb                        |
 
 **<span style="color:#e03e2d">WARNING!! If you are updating BTex:</span>** ___backup your Interface\\Btex\\Skin folder if you use custom skin !___
 
