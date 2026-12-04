@@ -159,8 +159,8 @@ CUSTOMRULES4 = "3/Названия файлов ДОЛЖНЫ закончить�
 CUSTOMRULES5 = "на премер для файлов : RoyalBar-1.tga, RoyalBar-2.tga,etc...";
 CUSTOMRULES6 = "установите EditBox здесь с названием файла как 'RoyalBar' Без конца '-1.tga'";
 -- Grid
-BTEXBOXSTEP = "Box step :";
-BTEXSHOWGRID = "Show Grid";
+BTEXBOXSTEP = "Шаг «квадрат» :";
+BTEXSHOWGRID = "Показать сетку";
 end
 --------------------------------------------------------------------------------------------------------
 --                                          German, Kuhglöckchen a.k.a. Blocki                        --
@@ -208,7 +208,7 @@ CUSTOMRULES4 = "3/ Dateien muessen so enden: '-1.tga','-2.tga','-3.tga','-4.tga'
 CUSTOMRULES5 = "Zum Beispiel: RoyalBar-1.tga, RoyalBar-2.tga, etc ... ";
 CUSTOMRULES6 = "Stelle in der EditBox fuer den Namen nur 'RoyalBar' ein. Ohne das Ende '-1.tga'";
 -- Grid
-BTEXBOXSTEP = "Box step :";
+BTEXBOXSTEP = "Box-Schritt :";
 BTEXSHOWGRID = "Zeige Gitter";
 end
 --------------------------------------------------------------------------------------------------------
